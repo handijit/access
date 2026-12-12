@@ -1,0 +1,109 @@
+/*
+ * @handijitcom/access: the layout of the access screens on @handijitcom/ui. Every colour, space and
+ * type size is a token of @handijitcom/ui/design (--hd-*); the screens only pick which one where.
+ * Import once, after @handijitcom/ui/styles.css and @handijitcom/app-kit/styles.css.
+ */
+
+.hd-access-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hd-space-4);
+}
+
+.hd-access-form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--hd-space-3);
+  align-items: end;
+}
+
+.hd-access-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--hd-space-2);
+}
+
+.hd-access-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hd-space-3);
+  align-items: end;
+}
+
+.hd-access-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hd-space-2) var(--hd-space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hd-access-choices > legend,
+.hd-access-heading {
+  margin: 0 0 var(--hd-space-2);
+  font-size: var(--hd-type-small-size);
+  font-weight: var(--hd-font-weight-medium);
+  color: var(--hd-text-2);
+}
+
+.hd-access-muted {
+  margin: 0;
+  font-size: var(--hd-type-caption-size);
+  color: var(--hd-text-2);
+}
+
+.hd-access-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hd-access-key {
+  font-family: var(--hd-font-mono);
+  font-size: var(--hd-type-body-size);
+  letter-spacing: 0.08em;
+  user-select: all;
+}
+
+.hd-access-lock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hd-space-4);
+  max-width: 420px;
+  margin: var(--hd-space-8) auto;
+  padding: var(--hd-space-6);
+}
+
+.hd-access-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--hd-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hd-access-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hd-space-1);
+  width: 100%;
+  padding: var(--hd-space-4);
+  border: 1px solid var(--hd-border);
+  border-radius: var(--hd-radius-md);
+  background: var(--hd-bg-surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.hd-access-tile:hover,
+.hd-access-tile:focus-visible {
+  border-color: var(--hd-accent);
+}
+
+.hd-access-tile__name {
+  font-weight: var(--hd-font-weight-medium);
+}

@@ -1,0 +1,78 @@
+# Changelog
+
+All notable changes to this package are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the package follows
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-12
+
+First release under the `@handijitcom` scope: previously `@handijit/access` 0.1.2, unpublished
+and used by no program, so the owner's decisions of 12 December 2026 are taken here instead of
+in a later major: the refusal codes every package shares (ORTAK §10), permission keys in their
+`<short name>.<module>.<action>` form, one schema step, `@handijitcom/ui` 3, and no part the
+service engine's first version leaves out. The four entries are the same
+(`@handijitcom/access`, `/node`, `/sqlite`, `/react`). An archive build and this one were run
+side by side on 48,000 random calls of the pure functions and 40 random scenarios on SQLite
+(4,588 store calls, names mapped); they differ only where listed below.
+[The README's migration table](./README.md#migrating-from-handijitaccess) lists each change.
+
+### Changed
+
+- **Renamed** to `@handijitcom/access`; the entries import each other by the new name. Peers:
+  `@handijitcom/app-kit` ^1, `data` ^2, `tr` ^1.1, `ui` ^3.20, and `date` ^1 for the react entry.
+- **Permission keys** (ORTAK §10): `access.users` → `access.users.write`, `access.audit` →
+  `access.audit.read`, `access.period-lock` → `access.period-lock.write`.
+- **Refusals in the shared codes** (ORTAK §10):
+  - `AccessError`'s `LAST_ADMIN` and `SELF` are `CONFLICT` with `details.reason`
+    `"last_admin"` and `"self"`; every other `CONFLICT` names its reason too (`admin_role`,
+    `builtin_role`, `in_use`).
+  - The verdict's `SIGNED_OUT`, `LOCKED`, `FORBIDDEN` and `OUT_OF_SCOPE` are `FORBIDDEN` with
+    `reason` `signed_out`, `locked`, `missing_permission` and `out_of_scope`; `RefusalCode` →
+    `RefusalReason`.
+  - A credential's refusal has a shared `code` and a `reason`: `PASSIVE`, `NO_SECRET` and
+    `USERS_OFF` → `WRONG_STATUS`; `WRONG_SECRET`, `WRONG_KEY` → `INVALID`; `THROTTLED` →
+    `BLOCKED` (`too_many_attempts`, the wait in `retryAfterSeconds`); `SIGNED_OUT` → `FORBIDDEN`; `NO_KEY` → `NOT_FOUND`; `CONFLICT` keeps its
+    code with `secret_set`. The sentences are the same.
+- **One schema step**: `ACCESS_SCHEMA_V1_SQL` and `ACCESS_SCHEMA_V2_SQL` → `ACCESS_SCHEMA_SQL`,
+  `ACCESS_SCHEMA_VERSION` 1.
+- **Fixed ids from `@handijitcom/data`'s `fixedId`** for a built-in role, a grant, a scope
+  assignment and a period lock, instead of a copy of its derivation.
+- `SessionUser.limitedDimensions` and `SessionInfo.opening` are always given.
+- The audit screen starts a day with `@handijitcom/date`'s `zonedTimeToInstant` instead of its
+  own time-zone code.
+- ui 3: the active status is an `info` badge, the lock screen's title a `Heading`, every colour a
+  token of ui 3's design (the stylesheet's tile is `--hd-bg-surface`).
+
+### Added
+
+- `AccessSession.can(permission)` and the pure `canUse(status, permission)`: what
+  `@handijitcom/app-kit`'s `RecordScreen` takes as `can`.
+- `AccessConflictReason`, `CredentialRefusalReason`, `RecoveryAdmin` types.
+
+### Fixed
+
+- The scrypt hasher gave Node a `maxmem` below what OpenSSL needs at a small cost, so a hash at
+  N = 2 threw, and verifying a stored hash of a high parallelization threw instead of answering
+  false.
+- The hasher refused a salt from another realm's `Buffer` (a page's tests): it reads the type
+  tag instead of `instanceof`.
+- The users' window added the same user again when the scopes failed after a save (refused as a
+  code already taken); the next try changes the user it added.
+- The lock screen kept the tiles read before a claim, so going back offered the claim again; it
+  reads them after the claim.
+- A unit's edit title started with the kind in lower case ("şube düzenle").
+
+### Removed
+
+- Record-level privacy and the view log (`createRecordPrivacy`, `createViewLog`, `journalViews`
+  and their types): the service engine's appendix A (D32) leaves them out.
+- Paired devices (`deviceId` of the session and the store, per-device counts in
+  `access_attempt`): the LAN screens are out of this version (D18). `access_attempt` counts the
+  wrong tries that belong to no user, one row per purpose.
+- The `contract` step (`program-tools`), the Electron smoke test and the specification-name
+  mapping of the README.
+
+[Unreleased]: https://github.com/handijit/access/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/handijit/access/releases/tag/v1.0.0
