@@ -24,6 +24,7 @@ export type { PeriodLockGuardOptions } from "./sqlite/period-guard";
 export { createPeriodLockGuard } from "./sqlite/period-guard";
 export type { MigrateAccessOptions } from "./sqlite/schema";
 export {
+  ACCESS_MODULE,
   ACCESS_SCHEMA_SQL,
   ACCESS_SCHEMA_VERSION,
   accessSchemaVersion,

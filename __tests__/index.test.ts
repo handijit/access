@@ -61,6 +61,7 @@ const INDEX = [
 const NODE = ["DEFAULT_HASH_COST", "createSecretHasher"];
 
 const SQLITE = [
+  "ACCESS_MODULE",
   "ACCESS_SCHEMA_SQL",
   "ACCESS_SCHEMA_VERSION",
   "ACCESS_TABLES",

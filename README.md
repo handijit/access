@@ -158,6 +158,10 @@ session.lock();
 session.check(rules.requirementFor("workorder:list")); // { ok: false, code: "FORBIDDEN", reason: "locked", … }
 ```
 
+For an engine's migration chain, `ACCESS_MODULE` (same entry) declares the module as
+`@handijitcom/engine-kit`'s `defineEngineModule` takes it: `access`, layer `infrastructure`, its
+tables and steps, nothing before it but `data` and `enginekit`.
+
 ## When to use it
 
 - A desktop program that has users: the lock screen, the users and roles screens, the guard in

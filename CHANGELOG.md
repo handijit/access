@@ -6,6 +6,13 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
+### Added
+
+- `ACCESS_MODULE` from `/sqlite`: the module (`access`) for `@handijitcom/engine-kit`'s migration
+  chain, so an engine declares it without an adapter.
+
 ## [1.0.0] - 2026-12-12
 
 First release under the `@handijitcom` scope: previously `@handijit/access` 0.1.2, unpublished
@@ -74,5 +81,6 @@ side by side on 48,000 random calls of the pure functions and 40 random scenario
 - The `contract` step (`program-tools`), the Electron smoke test and the specification-name
   mapping of the README.
 
-[Unreleased]: https://github.com/handijit/access/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/handijit/access/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/handijit/access/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/handijit/access/releases/tag/v1.0.0

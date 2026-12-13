@@ -1,6 +1,6 @@
 {
   "name": "@handijitcom/access",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Local users, roles and permissions for Han Dijit desktop programs: a permission registry, channel rules with a completeness check, scrypt PIN and password hashes, sign-in throttling, the session with its lock, the recovery key, scopes, the period lock as a write hook, redaction, the audit reading and the screens on @handijitcom/ui.",
   "author": "Ahmet ilhan <ahmetilhan.dev@gmail.com>",
   "license": "MIT",

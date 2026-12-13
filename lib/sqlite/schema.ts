@@ -9,6 +9,8 @@ import type {
   Transaction,
 } from "@handijitcom/data/sqlite";
 
+import { ACCESS_TABLES } from "./tables";
+
 /**
  * The module's tables (ORTAK §2, §3; declared in `ACCESS_TABLES`).
  *
@@ -140,8 +142,23 @@ const migrateAccessSchema = (
 const accessSchemaVersion = (db: SqlConnection): number =>
   moduleSchemaVersion(db, "access");
 
+/**
+ * The module as an engine's migration chain takes it (`@handijitcom/engine-kit`'s
+ * `defineEngineModule`, ORTAK §8): every engine declares it from here, so its name, layer, tables
+ * and steps never drift between engines. It references no other module's tables (`after` is
+ * empty).
+ */
+const ACCESS_MODULE = Object.freeze({
+  name: "access",
+  layer: "infrastructure",
+  tables: Object.freeze(Object.values(ACCESS_TABLES)),
+  steps: STEPS,
+  after: Object.freeze([]),
+} as const);
+
 export type { MigrateAccessOptions };
 export {
+  ACCESS_MODULE,
   ACCESS_SCHEMA_SQL,
   ACCESS_SCHEMA_VERSION,
   accessSchemaVersion,
