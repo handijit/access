@@ -1,6 +1,6 @@
 {
   "name": "@handijitcom/access",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Local users, roles and permissions for Han Dijit desktop programs: a permission registry, channel rules with a completeness check, scrypt PIN and password hashes, sign-in throttling, the session with its lock, the recovery key, scopes, the period lock as a write hook, redaction, the audit reading and the screens on @handijitcom/ui.",
   "author": "Ahmet ilhan <ahmetilhan.dev@gmail.com>",
   "license": "MIT",
@@ -131,11 +131,11 @@
     "handijit"
   ],
   "peerDependencies": {
-    "@handijitcom/app-kit": "^1.0.0",
+    "@handijitcom/app-kit": "^1.0.0 || ^2.0.0",
     "@handijitcom/data": "^2.0.0",
     "@handijitcom/date": "^1.0.0",
     "@handijitcom/tr": "^1.1.0",
-    "@handijitcom/ui": "^3.20.0",
+    "@handijitcom/ui": "^3.20.0 || ^4.0.0",
     "react": "^19.0.0"
   },
   "peerDependenciesMeta": {
@@ -151,14 +151,17 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@handijitcom/app-kit": "^1.0.0",
+    "@handijitcom/app-kit": "^2.0.0",
     "@handijitcom/config": "^1.0.1",
     "@handijitcom/data": "^2.0.0",
     "@handijitcom/date": "^1.0.0",
     "@handijitcom/decimal": "^1.0.0",
+    "@handijitcom/electron": "^1.6.2",
+    "@handijitcom/program-identity": "^2.0.1",
+    "@handijitcom/subscription": "^1.2.1",
     "@handijitcom/tr": "^1.1.0",
     "@handijitcom/tr-codes": "^1.0.0",
-    "@handijitcom/ui": "^3.20.0",
+    "@handijitcom/ui": "^4.0.0",
     "@handijitcom/utils": "^1.0.0",
     "@rollup/plugin-typescript": "^12.4.0",
     "@testing-library/dom": "^10.4.2",
