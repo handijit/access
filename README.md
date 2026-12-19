@@ -168,8 +168,7 @@ tables and steps, nothing before it but `data` and `enginekit`.
   front of every IPC channel, the journal's author, the period lock, the audit screen.
 - An engine that merges its packages' permissions and scope dimensions and gives the program
   ready roles (ORTAK §10: users and roles are local, `access`).
-- **Not** for the Han Dijit account, the trial, the license or the subscription
-  (`@handijitcom/subscription`), nor for the journal itself (`@handijitcom/data`), nor for data
+- **Not** for the program's license (`@handijitcom/license`), nor for the journal itself (`@handijitcom/data`), nor for data
   encryption: there is none (ORTAK §9). The PIN and password hashes here are what a sign-in
   checks, never a key to the data.
 

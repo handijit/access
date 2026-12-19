@@ -37,7 +37,7 @@ type ChannelCoverage = {
 
 /** Options of `coverage` and `assertChannelCoverage`. */
 type CoverageOptions = {
-  /** Channels another package guards (the subscription's, the updater's): names or patterns. */
+  /** Channels another package guards (the license's, the updater's): names or patterns. */
   ignore?: readonly (string | RegExp)[];
 };
 
