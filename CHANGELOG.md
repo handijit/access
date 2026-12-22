@@ -6,6 +6,13 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.7] - 2026-12-22
+
+### Fixed
+
+- A write into a locked period is refused with days the user reads (31.12.2026), and with what to do:
+  open the lock. It named an administrator, whom a program without users does not have.
+
 ## [1.3.6] - 2026-12-22
 
 ### Changed

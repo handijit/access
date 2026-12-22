@@ -18,6 +18,9 @@ type PeriodLockGuardOptions = {
   texts?: AccessTextOverrides;
 };
 
+/** A lock day as the user reads it: "2026-12-31" is "31.12.2026". */
+const readable = (day: string): string => day.split("-").reverse().join(".");
+
 const NAME = /^[a-z][a-z0-9_]{0,62}$/;
 
 /**
@@ -77,7 +80,10 @@ const createPeriodLockGuard = (
     const earliest = days.reduce((first, day) => (day < first ? day : first));
     if (earliest > through) return;
     throw new AccessError(
-      fillText(words.locked, { date: earliest, through }),
+      fillText(words.locked, {
+        date: readable(earliest),
+        through: readable(through),
+      }),
       "PERIOD_LOCKED",
       {
         details: {

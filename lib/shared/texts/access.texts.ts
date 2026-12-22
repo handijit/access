@@ -149,7 +149,7 @@ const ACCESS_TEXTS = {
   },
   periods: {
     locked:
-      "{date} tarihli kayıt kilitli dönemde ({through} ve öncesi kilitli). Yazmak için dönem kilidini bir yönetici kaldırmalı.",
+      "{date} tarihli kayıt yazılamaz; {through} ve öncesi kilitli. Yazmak için önce dönem kilidini açın.",
     date: "Kilit tarihi geçerli bir gün olmalı (YYYY-AA-GG).",
     domain:
       "Kilit alanı * ya da bir paket kısa adı olmalı (küçük harf, rakam ve _).",

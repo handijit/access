@@ -384,7 +384,7 @@ describe("period locks", () => {
     expect(isAccessError(error)).toBe(true);
     expect(error).toMatchObject({
       code: "PERIOD_LOCKED",
-      message: "2026-10-20 kilitli (2026-10-31).",
+      message: "20.10.2026 kilitli (31.10.2026).",
       details: {
         table: "workorder_order",
         date: "2026-10-20",
@@ -438,7 +438,7 @@ describe("period locks", () => {
         previous: null,
       })
     ).toThrow(
-      "2026-12-01 tarihli kayıt kilitli dönemde (2026-12-31 ve öncesi kilitli). Yazmak için dönem kilidini bir yönetici kaldırmalı."
+      "01.12.2026 tarihli kayıt yazılamaz; 31.12.2026 ve öncesi kilitli. Yazmak için önce dönem kilidini açın."
     );
   });
 });
