@@ -424,9 +424,12 @@ describe("period locks", () => {
     expect(orders.update(open.id as string, 1, { note: "c" }).note).toBe("c");
     // The default sentence names the day and the lock.
     store.periods.lock({ domain: "*", through: "2026-12-31" });
-    const plain = createPeriodLockGuard(db, {
-      tables: { workorder_order: "completed_on" },
-    });
+    const plain = createPeriodLockGuard(
+      { prepare: (sql) => db.prepare(sql) },
+      {
+        tables: { workorder_order: "completed_on" },
+      }
+    );
     expect(() =>
       plain({
         table,

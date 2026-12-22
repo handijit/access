@@ -6,6 +6,13 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.5] - 2026-12-22
+
+### Fixed
+
+- `createPeriodLockGuard` takes any connection that prepares statements, so an engine gives the guard to
+  engine-kit's `createEngineDataHost({ beforeWrite })` without a cast.
+
 ## [1.3.4] - 2026-12-19
 
 ### Changed

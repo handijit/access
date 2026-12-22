@@ -29,10 +29,11 @@ const NAME = /^[a-z][a-z0-9_]{0,62}$/;
  * changed, deleted or restored, and a reversing row cannot be dated into the locked period.
  * Writing a reversing row's bond (`reversed_by`) on a locked row stays allowed, so a record
  * of a closed period can be reversed by a row dated in an open one. Local columns are never
- * dated business, so a write of them is not checked.
+ * dated business, so a write of them is not checked. Only `prepare` of the connection is used, so
+ * the open database engine-kit's `createEngineDataHost({ beforeWrite })` gives is taken as it is.
  */
 const createPeriodLockGuard = (
-  db: SqlConnection,
+  db: Pick<SqlConnection, "prepare">,
   { tables, texts }: PeriodLockGuardOptions
 ): ((event: WriteEvent) => void) => {
   if (typeof tables !== "object" || tables === null)
